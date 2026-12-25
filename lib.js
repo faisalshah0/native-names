@@ -58,8 +58,9 @@ export function parseNames(reply, script) {
   const seen = new Set();
   return (Array.isArray(data.names) ? data.names : [])
     .map((n) => ({
-      written: text(n?.written),
-      native: text(n?.native),
+      written: text(n?.written).replace(/[.,;:!?]+$/, ""),
+      // Models sometimes add the reading in brackets, and the voice would then say the name twice.
+      native: text(n?.native).replace(/\s*[(（\[【][^)）\]】]*[)）\]】]/g, "").trim(),
       lang: /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(text(n?.lang)) ? text(n.lang) : "",
       language: text(n?.language),
       who: text(n?.who),

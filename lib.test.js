@@ -21,6 +21,9 @@ test("leaves unticked and empty names alone, and names with regex characters are
 test("reads fenced JSON and drops names that are not in the script", () => {
   const reply = '```json\n{"names":[{"written":"Kyoto","native":"京都","lang":"ja"},{"written":"Osaka","native":"大阪"},{"written":"Kyoto","native":"京"}]}\n```';
   assert.deepEqual(parseNames(reply, "In Kyoto").map((n) => n.native), ["京都"]);
+  const bracketed = JSON.stringify({ names: [{ written: "Kyoto.", native: "京都（きょうと）", lang: "ja" }] });
+  assert.equal(parseNames(bracketed, "In Kyoto.")[0].native, "京都");
+  assert.equal(parseNames(bracketed, "In Kyoto.")[0].written, "Kyoto");
   assert.throws(() => parseNames("sorry", "x"), /could not be read/);
 });
 
