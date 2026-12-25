@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Names: narration that says names properly</title>
+<meta name="description" content="Paste an English script. Names from other languages are spoken in their own language, while your captions stay in English.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./">Native Names</a>
+  <polli-connect budget="1" expiry="7" models="text,audio"></polli-connect>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Narration that says <ruby lang="ja">紫式部<rp>(</rp><rt lang="en">Murasaki</rt><rp>)</rp></ruby> and <ruby lang="ar">فاطمة<rp>(</rp><rt lang="en">Fatima</rt><rp>)</rp></ruby> properly</h1>
+    <p>English voices guess at names from other languages. Native Names writes each one in its own script before the voice reads it, and keeps your captions in English.</p>
+    <figure>
+      <blockquote>She was the wife of <ruby lang="ar">هارون الرشيد<rp>(</rp><rt lang="en">Harun al-Rashid</rt><rp>)</rp></ruby>, one of the most powerful men on earth.</blockquote>
+      <button type="button" id="example">Hear this example</button>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-script">
+    <h2 id="h-script">Your script</h2>
+    <textarea id="script" rows="7" maxlength="5000" aria-labelledby="h-script" spellcheck="true"></textarea>
+    <div class="row">
+      <button type="button" class="primary" id="find">Find the names</button>
+      <span class="quiet" id="count"></span>
+    </div>
+    <p class="status" id="find-status" role="status"></p>
+  </section>
+
+  <section id="names-section" aria-labelledby="h-names" hidden>
+    <h2 id="h-names">Names</h2>
+    <p class="quiet">The AI can get a spelling wrong, so check these before recording. Edit what the voice reads, or untick a name to leave it in English.</p>
+    <ul id="names"></ul>
+    <button type="button" id="add">Add a name</button>
+  </section>
+
+  <section id="record-section" aria-labelledby="h-record" hidden>
+    <h2 id="h-record">Recording</h2>
+    <div class="row controls">
+      <label>Voice <select id="voice"></select></label>
+      <label>Pause between lines <select id="gap">
+        <option value="0.15">Short</option><option value="0.35" selected>Normal</option><option value="0.7">Long</option>
+      </select></label>
+      <button type="button" class="primary" id="record">Record all lines</button>
+      <span class="quiet" id="cost"></span>
+    </div>
+    <p class="status" id="record-status" role="status"></p>
+    <ol id="lines"></ol>
+    <div class="row" id="export" hidden>
+      <button type="button" id="play-all">Play all</button>
+      <button type="button" id="wav">Download audio (WAV)</button>
+      <button type="button" id="srt">Download captions (SRT)</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=badge"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="28"></a>
+  <p>You sign in with Pollinations and pay from your own balance. Your script is sent to Pollinations to find names and record speech. It is otherwise kept only in this browser tab.</p>
+</footer>
+</body>
+</html>

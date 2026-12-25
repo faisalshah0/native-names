@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --desk: #e6ebf0; --sheet: #fff; --ink: #17324d; --soft: #55697c;
+  --rule: #c5d0da; --mark: #ffe27a; --mark-ink: #17324d; --error: #a3262a;
+  --script: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #0e1b28; --sheet: #16283a; --ink: #e8eff5; --soft: #a2b4c4;
+    --rule: #34495d; --mark: #ffd84a; --mark-ink: #17324d; --error: #ff9b98;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+header, main, footer { width: min(100% - 2rem, 50rem); margin-inline: auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1rem; min-height: 4.5rem; }
+.brand { color: inherit; font-weight: 700; text-decoration: none; }
+main { background: var(--sheet); border-radius: 6px; padding: clamp(1.25rem, 5vw, 3rem); }
+section + section { margin-top: 2.5rem; }
+h1 { font: 600 clamp(1.75rem, 5.5vw, 2.7rem)/1.55 var(--script); margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
+p { max-width: 62ch; margin: 0 0 1rem; }
+ruby { background: linear-gradient(transparent 58%, var(--mark) 58% 92%, transparent 92%); padding-inline: .1em; }
+@media (prefers-color-scheme: dark) { ruby { background: linear-gradient(transparent 88%, var(--mark) 88% 95%, transparent 95%); } }
+ruby { ruby-align: center; word-break: keep-all; }
+rt { font: 500 max(.38em, .72rem) system-ui, sans-serif; color: var(--soft); }
+figure { margin: 1.5rem 0 0; }
+blockquote { margin: 0 0 .75rem; font: 1.2rem/2 var(--script); }
+.quiet { color: var(--soft); font-size: .925rem; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+textarea, input, select, button { font: inherit; color: inherit; background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; }
+textarea { width: 100%; padding: .9rem 1rem; font: 1.15rem/1.65 var(--script); resize: vertical; margin-bottom: .75rem; }
+input:not([type=checkbox]), select { padding: .45rem .6rem; min-height: 2.6rem; }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--ink); }
+button { padding: .45rem .95rem; min-height: 2.6rem; cursor: pointer; font-weight: 550; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button.primary { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.status { margin: .75rem 0 0; min-height: 1.5rem; }
+.status.error { color: var(--error); }
+.controls label { display: flex; align-items: center; gap: .5rem; }
+ul, ol { list-style: none; margin: 1rem 0; padding: 0; }
+#names li { display: grid; grid-template-columns: auto 1fr 1fr auto auto; gap: .35rem .75rem; align-items: center; padding: .85rem 0; border-top: 1px solid var(--rule); }
+#names input:not([type=checkbox]) { width: 100%; min-width: 0; }
+#names .native { font-size: 1.15rem; }
+#names .who { grid-column: 2 / -1; color: var(--soft); font-size: .925rem; margin: 0; }
+#names li.off .native { opacity: .5; }
+#lines li { display: grid; grid-template-columns: 1fr auto auto; gap: .5rem .75rem; align-items: start; padding: .9rem 0; border-top: 1px solid var(--rule); }
+#lines p { margin: 0; font: 1.12rem/2.2 var(--script); overflow-wrap: anywhere; }
+#lines .meta { grid-column: 1 / -1; font-size: .875rem; color: var(--soft); }
+#lines .meta:empty { display: none; }
+#lines .meta.error { color: var(--error); }
+footer { padding-block: 1.75rem 2.5rem; color: var(--soft); font-size: .875rem; }
+footer img { display: block; margin-bottom: .75rem; }
+@media (max-width: 36rem) {
+  #names li { grid-template-columns: 1.2rem auto 1fr; }
+  #names .written, #names .native { grid-column: 2 / -1; }
+  #names .native ~ button { justify-self: start; }
+  #names .native + button { grid-column: 2; }
+  #lines li { grid-template-columns: auto 1fr; }
+  #lines p { grid-column: 1 / -1; }
+  #lines button { justify-self: start; }
+}
